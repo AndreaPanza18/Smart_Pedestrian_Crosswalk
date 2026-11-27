@@ -1,0 +1,71 @@
+import time
+try:
+    import RPi.GPIO as GPIO
+except (ImportError, RuntimeError):
+    from mock import GPIO
+
+from smart_crosswalk_error import SmartCrosswalkError
+
+
+class SmartCrosswalk:
+    """
+    Smart Pedestrian Crosswalk Controller.
+    - Sensor 1: HC-SR501 PIR Motion Sensor on Pin 13 (BOARD mode).
+    - Sensor 2: Manual Pushbutton on Pin 16 (BOARD mode, PUD_UP).
+    - Actuator: Warning LED Beacon on Pin 12 (BOARD mode) with 270/330 Ohm series resistor.
+    """
+
+    PIR_PIN = 13
+    LED_PIN = 12
+    BUTTON_PIN = 16
+    MANUAL_DURATION = 10.0
+
+    def __init__(self):
+        GPIO.setmode(GPIO.BOARD)
+        GPIO.setwarnings(False)
+        GPIO.setup(self.PIR_PIN, GPIO.IN)
+        GPIO.setup(self.BUTTON_PIN, GPIO.IN, pull_up_down=GPIO.PUD_UP)
+        GPIO.setup(self.LED_PIN, GPIO.OUT)
+
+        self.beacon_on = False
+        GPIO.output(self.LED_PIN, GPIO.LOW)
+
+    def set_beacon(self, state: bool) -> None:
+        """
+        User Story 1: Turns the warning LED on Pin 12 ON or OFF and updates self.beacon_on.
+        Raises SmartCrosswalkError if state is not a boolean.
+        """
+        pass
+
+    def check_pedestrian_presence(self) -> bool:
+        """
+        User Story 2: Checks whether a pedestrian is detected by the PIR sensor on Pin 13.
+        Returns True if GPIO.HIGH (1), False if GPIO.LOW (0).
+        Raises SmartCrosswalkError on invalid pin readings.
+        """
+        pass
+
+    def is_button_pressed(self) -> bool:
+        """
+        User Story 3: Checks whether the manual button on Pin 16 is pressed (GPIO.LOW).
+        Raises SmartCrosswalkError on invalid pin readings.
+        """
+        pass
+
+    def activate_manual_beacon(self) -> None:
+        """
+        User Story 3: If the manual button is pressed, turns the LED ON for 10 seconds
+        without checking the PIR sensor, then turns it OFF.
+        """
+        pass
+
+    def manage_crosswalk(self) -> None:
+        """
+        User Story 4: Polls the manual button and updates the LED based on PIR presence.
+        """
+        pass
+
+    def cleanup(self) -> None:
+        GPIO.output(self.LED_PIN, GPIO.LOW)
+        self.beacon_on = False
+        GPIO.cleanup()
