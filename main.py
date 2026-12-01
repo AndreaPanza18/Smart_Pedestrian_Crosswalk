@@ -10,12 +10,7 @@ def main():
 
     try:
         while True:
-            crosswalk.manage_crosswalk()
-            if crosswalk.beacon_on:
-                print("[ACTIVE] Pedestrian detected | Crosswalk Beacon ON")
-            else:
-                print("[IDLE] Crosswalk vacant | Crosswalk Beacon OFF")
-            time.sleep(0.1)
+            print("DO YOUR THINGS")
     except KeyboardInterrupt:
         print("\nShutting down Smart Crosswalk safely...")
     finally:
