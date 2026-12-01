@@ -9,13 +9,13 @@ def main():
     print("Press Ctrl+C to stop.\n")
 
     crosswalk = SmartCrosswalk()
-    crosswalk.set_beacon(True)
-    sleep(0.5)
-    crosswalk.set_beacon(False)
 
     try:
         while True:
             print("DO YOUR THINGS")
+            crosswalk.set_beacon(True)
+            sleep(0.5)
+            crosswalk.set_beacon(False)
     except KeyboardInterrupt:
         print("\nShutting down Smart Crosswalk safely...")
     finally:
