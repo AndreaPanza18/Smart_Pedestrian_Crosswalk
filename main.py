@@ -16,6 +16,7 @@ def main():
             crosswalk.set_beacon(True)
             sleep(5)
             crosswalk.set_beacon(False)
+            sleep(5)
     except KeyboardInterrupt:
         print("\nShutting down Smart Crosswalk safely...")
     finally:
