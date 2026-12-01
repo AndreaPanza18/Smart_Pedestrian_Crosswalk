@@ -1,4 +1,6 @@
 import time
+from time import sleep
+
 from smart_crosswalk import SmartCrosswalk
 
 
@@ -7,6 +9,9 @@ def main():
     print("Press Ctrl+C to stop.\n")
 
     crosswalk = SmartCrosswalk()
+    crosswalk.set_beacon(True)
+    sleep(0.5)
+    crosswalk.set_beacon(False)
 
     try:
         while True:
