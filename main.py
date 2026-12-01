@@ -14,9 +14,9 @@ def main():
         while True:
             print("DO YOUR THINGS")
             crosswalk.set_beacon(True)
-            sleep(1)
+            sleep(0.5)
             crosswalk.set_beacon(False)
-            sleep(1)
+            sleep(0.5)
     except KeyboardInterrupt:
         print("\nShutting down Smart Crosswalk safely...")
     finally:
